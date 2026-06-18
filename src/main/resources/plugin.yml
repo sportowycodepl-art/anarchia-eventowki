@@ -1,0 +1,24 @@
+name: anarchia-eventowki
+version: '${version}'
+
+main: com.ten_chlopak.anarchiaEventowki.AnarchiaEventowki
+api-version: '1.21'
+softdepend: [ProtocolLib, Vault]
+
+commands:
+  eventowki:
+    description: Otwiera GUI z eventowymi przedmiotami
+    usage: /eventowki
+    permission: anarchia.eventowki.admin
+  szafka:
+    description: Otwiera GUI z kostiumem
+    usage: /szafka
+    permission: anarchia.eventowki.szafka
+
+permissions:
+  anarchia.eventowki.admin:
+    description: Dostep do komendy /eventowki
+    default: op
+  anarchia.eventowki.szafka:
+    description: Dostep do komendy /szafka
+    default: true

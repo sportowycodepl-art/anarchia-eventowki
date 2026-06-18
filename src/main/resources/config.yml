@@ -1,0 +1,76 @@
+items:
+  korona_anarchii:
+    enabled: true
+    name: "&6&lKorona ANARCHII"
+    lore:
+      - "&eTen przedmiot jest wyjatkowy!"
+      - ""
+      - "&fNa serwerze znajduje sie tylko jedna taka korona!"
+      - "&fktora nigdy nie zostanie zniszczona."
+      - ""
+      - ""
+      - "&eZalety przedmiotu"
+      - ""
+      - "&fStale efekty:"
+      - "&f-Szybkosc II"
+      - "&f-Odpornosc na ogien I"
+      - "&f-Sila II"
+      - "&f-Odpornosc III"
+      - "&f-Szczescie I"
+
+  wedka_surferka:
+    enabled: true
+    name: "&b&lWedka surferka"
+    lore:
+      - "&fjest to przedmiot z:"
+      - "&feventu wakacyjnego (2023)"
+      - ""
+      - ""
+      - "&fTa &azniewykla&f zapewnia ci zdumiewajaca"
+      - "&fprzyciagania sie do &bblokow&f i &dgraczy&f,"
+      - "&ftworzac zupelnie nowe mozliwosci"
+      - "&feksploracji i walki."
+    cooldown: 30
+    launch_power: 2.0
+
+  wedka_nielota:
+    enabled: true
+    name: "&5&lWedka nielota"
+    lore:
+      - "&d&lWedka nielota"
+      - "&7» Wedka nielota byla do zdobycia"
+      - "&7» w 2024 roku podczas &adnia dziecka."
+      - ""
+      - "&7» Po złapaniu gracza na haczyk"
+      - "&7» nie moze on odleciec &delytra!"
+    duration: 60
+
+  totem_ulaskawienia:
+    enabled: true
+    name: "&5&lTotem ulaskawienia"
+    lore:
+      - "&d&lTotem ulaskawienia"
+      - "&7» Jest to przedmiot z:"
+      - "&7» &feventu halloween (2023)"
+      - ""
+      - "&7» Trzymajac go po smierci &dnie"
+      - "&7» &d&l stracisz &7swoich przedmiotow!"
+
+  kostium_walentynkowy:
+    enabled: true
+    name: "&d&lKostium &5&lwalentynkowy"
+    lore:
+      - "&fKostium &dWalentynkowy"
+      - ""
+      - "&7Unikatowa wersja!"
+      - "&fZostal on wydany jako pierwszy w historii serwerow"
+      - "&fw dniu &aWalentynek (2025)&f, aby uczcic milosc!"
+      - ""
+      - "&fDzieki temu przedmiotowi otrzymasz"
+      - "&funikatowy wyglad oraz epickie bonusy"
+      - ""
+      - "&fLista bonusow:"
+      - "&8» &b+5% obrony"
+      - "&8» &e100% odpornosci od upadku"
+      - "&8» &c+5 serc"
+      - "&8» &c10% dodatkowych obrazen"

@@ -1,0 +1,40 @@
+prefix: "&8[&5Anarchia&8] "
+
+no_permission: "&cNie masz uprawnien!"
+only_players: "&cTa komenda jest tylko dla graczy!"
+
+wedka_surferka:
+  received: "&aOtrzymales &b&lWedke surferke&a!"
+  cooldown_title: "&cUmiejetnosc w odnowieniu"
+  cooldown_subtitle: "&fdo uzycia za: &e%time%s"
+
+wedka_nielota:
+  received: "&aOtrzymales &5&lWedke nielota&a!"
+
+korona_anarchii:
+  received: "&aOtrzymales &6&lKorone ANARCHII&a!"
+
+totem_ulaskawienia:
+  received: "&aOtrzymales &5&lTotem ulaskawienia&a!"
+
+kostium_walentynkowy:
+  prompt: "&aWpisz czas trwania kostiumu (np. 8d 8h):"
+  prompt_timeout: "&cCzas na wpisanie czasu minall!"
+  prompt_invalid: "&cNieprawidlowy format czasu! Uzyj np. 8d 8h"
+  extended: "&aPrzedluzono kostium o 30 dni!"
+
+szafka:
+  no_costume: "&c&lBrak kostiumu"
+  no_costume_lore:
+    - "&7Nie masz zalozonego zadnego kostiumu."
+    - "&7Kup kostium na serwerze lub od admina!"
+  extend_name: "&6&lPrzedluz kostium"
+  extend_lore:
+    - "&7Koszt: &65000 &7z Vault"
+    - "&7Przedluza kostium o 30 dni"
+  remove_name: "&c&lZdejmij kostium"
+  remove_lore:
+    - "&7Zdejmuje kostium i przywraca"
+    - "&7normalny wyglad zbroi"
+  no_vault: "&cVault nie jest dostepny!"
+  no_money: "&cNie masz wystarczajaco srodkow! Potrzebujesz 5000."

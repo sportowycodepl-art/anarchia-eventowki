@@ -14,10 +14,14 @@ commands:
     description: Otwiera GUI z kostiumem
     usage: /szafka
     permission: anarchia.eventowki.szafka
+  aszafka:
+    description: Komenda admina do zarzadzania kostiumami
+    usage: /aszafka give kostium <nazwa> <czas>
+    permission: anarchia.eventowki.admin
 
 permissions:
   anarchia.eventowki.admin:
-    description: Dostep do komendy /eventowki
+    description: Dostep do komend /eventowki i /aszafka
     default: op
   anarchia.eventowki.szafka:
     description: Dostep do komendy /szafka

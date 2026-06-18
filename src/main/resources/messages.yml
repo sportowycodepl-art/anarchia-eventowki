@@ -18,9 +18,6 @@ totem_ulaskawienia:
   received: "&aOtrzymales &5&lTotem ulaskawienia&a!"
 
 kostium_walentynkowy:
-  prompt: "&aWpisz czas trwania kostiumu (np. 8d 8h):"
-  prompt_timeout: "&cCzas na wpisanie czasu minall!"
-  prompt_invalid: "&cNieprawidlowy format czasu! Uzyj np. 8d 8h"
   extended: "&aPrzedluzono kostium o 30 dni!"
 
 szafka:

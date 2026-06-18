@@ -22,22 +22,19 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
-import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
-import java.util.*;
+import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import static com.ten_chlopak.anarchiaEventowki.utils.ColorUtil.colorize;
 
-public final class AnarchiaEventowki extends JavaPlugin implements CommandExecutor, Listener {
+public final class AnarchiaEventowki extends JavaPlugin implements CommandExecutor {
 
     private ConfigManager configManager;
     private CooldownManager cooldownManager;
@@ -46,7 +43,6 @@ public final class AnarchiaEventowki extends JavaPlugin implements CommandExecut
     private SzafkaGUI szafkaGUI;
     private EventItemRegistry registry;
     private Economy economy;
-    private final Map<UUID, Long> pendingPrompts = new HashMap<>();
 
     @Override
     public void onEnable() {
@@ -67,6 +63,7 @@ public final class AnarchiaEventowki extends JavaPlugin implements CommandExecut
 
         getCommand("eventowki").setExecutor(this);
         getCommand("szafka").setExecutor(this);
+        getCommand("aszafka").setExecutor(this);
 
         getServer().getPluginManager().registerEvents(eventItemsGUI, this);
         getServer().getPluginManager().registerEvents(szafkaGUI, this);
@@ -74,7 +71,6 @@ public final class AnarchiaEventowki extends JavaPlugin implements CommandExecut
         getServer().getPluginManager().registerEvents(new WedkaNielotaListener(this), this);
         getServer().getPluginManager().registerEvents(new CostumeListener(this), this);
         getServer().getPluginManager().registerEvents(new DeathListener(this), this);
-        getServer().getPluginManager().registerEvents(this, this);
 
         startActionBarTask();
         startKoronaTask();
@@ -110,37 +106,40 @@ public final class AnarchiaEventowki extends JavaPlugin implements CommandExecut
             return true;
         }
 
+        if (command.getName().equalsIgnoreCase("aszafka")) {
+            if (!player.hasPermission("anarchia.eventowki.admin") && !player.isOp()) {
+                player.sendMessage(colorize(configManager.getMessage("no_permission")));
+                return true;
+            }
+            if (args.length < 4 || !args[0].equalsIgnoreCase("give") || !args[1].equalsIgnoreCase("kostium")) {
+                player.sendMessage(colorize("&cUzyj: /aszafka give kostium <nazwa> <czas>"));
+                return true;
+            }
+
+            String costumeName = args[2];
+            EventItem eventItem = registry.get(costumeName);
+            if (eventItem == null) {
+                eventItem = registry.get("kostium_" + costumeName);
+            }
+            if (!(eventItem instanceof KostiumWalentynkowy kostium)) {
+                player.sendMessage(colorize("&cNie znaleziono kostiumu o nazwie: " + costumeName));
+                return true;
+            }
+
+            String durationInput = String.join(" ", Arrays.copyOfRange(args, 3, args.length));
+            long duration = parseDuration(durationInput);
+            if (duration <= 0) {
+                player.sendMessage(colorize("&cNieprawidlowy format czasu! Uzyj np. 8d 8h"));
+                return true;
+            }
+
+            ItemStack costumeItem = kostium.createWithExpiry(System.currentTimeMillis() + duration);
+            player.getInventory().addItem(costumeItem);
+            player.sendMessage(colorize("&aOtrzymales kostium &d" + kostium.getDisplayName() + "&a!"));
+            return true;
+        }
+
         return false;
-    }
-
-    @EventHandler
-    public void onChat(AsyncPlayerChatEvent event) {
-        Player player = event.getPlayer();
-        if (!pendingPrompts.containsKey(player.getUniqueId())) return;
-
-        long startTime = pendingPrompts.get(player.getUniqueId());
-        if (System.currentTimeMillis() - startTime > 30000) {
-            pendingPrompts.remove(player.getUniqueId());
-            player.sendMessage(colorize(configManager.getMessage("kostium_walentynkowy.prompt_timeout")));
-            return;
-        }
-
-        event.setCancelled(true);
-        event.setMessage("");
-        pendingPrompts.remove(player.getUniqueId());
-
-        String input = event.getMessage();
-        long duration = parseDuration(input);
-        if (duration <= 0) {
-            player.sendMessage(colorize(configManager.getMessage("kostium_walentynkowy.prompt_invalid")));
-            return;
-        }
-
-        KostiumWalentynkowy kostium = (KostiumWalentynkowy) registry.get("kostium_walentynkowy");
-        ItemStack costume = kostium.createWithExpiry(System.currentTimeMillis() + duration);
-        player.getInventory().addItem(costume);
-        player.sendMessage(colorize(configManager.getMessage("prefix")
-                + configManager.getMessage("kostium_walentynkowy.prompt")));
     }
 
     private long parseDuration(String input) {
@@ -248,5 +247,4 @@ public final class AnarchiaEventowki extends JavaPlugin implements CommandExecut
     public SzafkaGUI getSzafkaGUI() { return szafkaGUI; }
     public EventItemRegistry getRegistry() { return registry; }
     public Economy getEconomy() { return economy; }
-    public Map<UUID, Long> getPendingPrompts() { return pendingPrompts; }
 }

@@ -1,7 +1,6 @@
 package com.ten_chlopak.anarchiaEventowki.protocol;
 
 import com.ten_chlopak.anarchiaEventowki.AnarchiaEventowki;
-import com.ten_chlopak.anarchiaEventowki.manager.CostumeManager;
 import com.comphenix.protocol.PacketType;
 import com.comphenix.protocol.ProtocolLibrary;
 import com.comphenix.protocol.ProtocolManager;
@@ -44,33 +43,36 @@ public class ArmorHider {
 
                     try {
                         List<Pair<EnumWrappers.ItemSlot, ItemStack>> equipment =
-                                (List<Pair<EnumWrappers.ItemSlot, ItemStack>>) packet.getModifier().read(1);
+                                packet.getSlotStackPairLists().read(0);
                         if (equipment == null) return;
 
                         List<Pair<EnumWrappers.ItemSlot, ItemStack>> modified = new ArrayList<>();
-                        ItemStack costumeItem = createCostumeVisual();
+                        ItemStack[] costumeSet = createCostumeSet();
 
                         for (Pair<EnumWrappers.ItemSlot, ItemStack> pair : equipment) {
                             EnumWrappers.ItemSlot slot = pair.getFirst();
-                            if (slot == EnumWrappers.ItemSlot.CHEST) {
-                                modified.add(new Pair<>(slot, costumeItem.clone()));
-                            } else if (slot == EnumWrappers.ItemSlot.HEAD
-                                    || slot == EnumWrappers.ItemSlot.LEGS
-                                    || slot == EnumWrappers.ItemSlot.FEET) {
-                                modified.add(new Pair<>(slot, new ItemStack(Material.AIR)));
+                            int slotId = slot.ordinal();
+                            if (slotId == 4) {
+                                modified.add(new Pair<>(slot, costumeSet[0].clone()));
+                            } else if (slotId == 5) {
+                                modified.add(new Pair<>(slot, costumeSet[3].clone()));
+                            } else if (slotId == 3) {
+                                modified.add(new Pair<>(slot, costumeSet[2].clone()));
+                            } else if (slotId == 2) {
+                                modified.add(new Pair<>(slot, costumeSet[1].clone()));
                             } else {
                                 modified.add(pair);
                             }
                         }
 
-                        packet.getModifier().write(1, modified);
+                        packet.getSlotStackPairLists().write(0, modified);
                     } catch (Exception e) {
-                        // Silently handle incompatible versions
+                        plugin.getLogger().warning("ArmorHider error: " + e.getClass().getSimpleName() + " - " + e.getMessage());
                     }
                 }
             });
-            plugin.getLogger().info("Armor hider registered via ProtocolLib");
-        } catch (Exception e) {
+            plugin.getLogger().info("ArmorHider registered - costume set shown to other players");
+        } catch (NoClassDefFoundError | Exception e) {
             plugin.getLogger().warning("ProtocolLib not available - costume armor hiding disabled");
         }
     }
@@ -82,12 +84,16 @@ public class ArmorHider {
         return null;
     }
 
-    private ItemStack createCostumeVisual() {
-        ItemStack item = new ItemStack(Material.LEATHER_CHESTPLATE);
-        LeatherArmorMeta meta = (LeatherArmorMeta) item.getItemMeta();
-        meta.setColor(Color.fromRGB(0xFF69B4));
-        meta.setDisplayName(org.bukkit.ChatColor.translateAlternateColorCodes('&', "&d&lKostium &5&lwalentynkowy"));
-        item.setItemMeta(meta);
-        return item;
+    private ItemStack[] createCostumeSet() {
+        ItemStack[] set = new ItemStack[4];
+        Material[] types = {Material.LEATHER_CHESTPLATE, Material.LEATHER_BOOTS, Material.LEATHER_LEGGINGS, Material.LEATHER_HELMET};
+        for (int i = 0; i < 4; i++) {
+            set[i] = new ItemStack(types[i]);
+            LeatherArmorMeta meta = (LeatherArmorMeta) set[i].getItemMeta();
+            meta.setColor(Color.fromRGB(0xFF69B4));
+            meta.setDisplayName("");
+            set[i].setItemMeta(meta);
+        }
+        return set;
     }
 }

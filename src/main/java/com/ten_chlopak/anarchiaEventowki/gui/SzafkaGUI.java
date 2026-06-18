@@ -139,7 +139,7 @@ public class SzafkaGUI implements Listener {
             if (data != null) {
                 long newExpiry = data.expiryTime() + (30L * 24 * 60 * 60 * 1000);
                 costumeManager.getActiveCostumes().put(player.getUniqueId(),
-                        new CostumeManager.CostumeData(newExpiry, data.originalMaxHealth()));
+                        new CostumeManager.CostumeData(newExpiry, data.originalMaxHealth(), data.originalArmor()));
                 player.sendMessage(colorize("&aPrzedluzono kostium o 30 dni!"));
             }
             open(player);
